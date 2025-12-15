@@ -1,0 +1,91 @@
+.admin-section-container { padding: 2rem; }
+.page-title { color: #c00000; margin-bottom: 1rem; }
+
+.report-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.btn-pdf {
+  background-color: #d9534f;
+}
+
+.btn-pdf:hover {
+  background-color: #c9302c;
+}
+
+.btn-excel {
+  background-color: #5cb85c;
+}
+
+.btn-excel:hover {
+  background-color: #4cae4c;
+}
+
+/* Make buttons look elevated */
+.btn:active { transform: translateY(1px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+/* Printable report styles (used for PDF capture) */
+.printable-report h2 { font-family: 'Helvetica Neue', Arial, sans-serif; }
+.printable-report table td, .printable-report table th { border-bottom: 1px solid #eee; }
+
+/* Make action buttons visually larger on small screens */
+@media (max-width: 600px) {
+  .report-buttons { flex-direction: column; }
+  .btn { width: 100%; }
+}
+
+
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.stat-card {
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+.stat-title { font-weight: 700; color: #333; }
+.stat-value { font-size: 1.6rem; color: #c00000; margin-top: 0.4rem; }
+.stat-sub { font-size: 0.85rem; color: #777; margin-top: 0.25rem; }
+
+.chart-card { grid-column: span 2; background: white; padding: 0.8rem; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+.chart-header { font-weight: 700; margin-bottom: 0.6rem; }
+.chart-area { height: 160px; }
+.line-chart { width: 100%; height: 100%; }
+
+.bar-card { grid-column: span 2; background: white; padding: 0.8rem; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+.bar-list { display:flex; flex-direction: column; gap: 0.6rem; }
+.bar-row { display:flex; align-items:center; gap: 0.6rem; }
+.bar-label { width: 35%; font-size: 0.95rem; color:#333; }
+.bar-track { background:#f1f1f1; height: 12px; flex:1; border-radius: 8px; overflow:hidden; }
+.bar-fill { height: 100%; background: #c00000; border-radius: 8px 0 0 8px; }
+.bar-count { width: 48px; text-align:right; color:#333; font-weight:600; }
+
+.muted { color:#999; }
+
+@media (max-width: 1000px) {
+  .reports-grid { grid-template-columns: repeat(2, 1fr); }
+  .chart-card, .bar-card { grid-column: span 2; }
+}
+
+@media (max-width: 600px) {
+  .reports-grid { grid-template-columns: 1fr; }
+  .chart-card, .bar-card { grid-column: span 1; }
+}
